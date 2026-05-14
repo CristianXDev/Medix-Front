@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Medix | Catálogo de Productos</title>
+
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+            rel="stylesheet"
+        />
+        <link href="css/style.css" rel="stylesheet" />
+    </head>
+    <body class="catalog-page">
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">MEDIX</a>
+                <div class="d-flex align-items-center order-lg-last ms-2">
+                    <button
+                        class="btn btn-icon position-relative me-2"
+                        data-bs-toggle="modal"
+                        data-bs-target="#cartModal"
+                    >
+                        <svg
+                            width="22"
+                            height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path
+                                d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"
+                            ></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning"
+                            style="font-size: 0.6rem"
+                            >2</span
+                        >
+                    </button>
+                    <a
+                        href="login.html"
+                        class="btn btn-dark rounded-pill px-4 d-none d-md-block ms-2 btn-login"
+                        >Ingresar</a
+                    >
+                    <button
+                        class="navbar-toggler border-0 ms-2"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav"
+                    >
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto text-center">
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="index.html"
+                                >Inicio</a
+                            >
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3 active" href="product.html"
+                                >Productos</a
+                            >
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#servicios"
+                                >Servicios</a
+                            >
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#nosotros"
+                                >Sobre Nosotros</a
+                            >
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#contacto"
+                                >Contacto</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO / BREADCRUMB -->
+        <header class="py-5 bg-light border-bottom">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mt-5">
+                        <h1 class="display-5 fw-bold">Catálogo de Productos</h1>
+                        <p class="text-secondary">
+                            Encuentra productos orgánicos, medicamentos y
+                            complementos con entrega express.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- FILTERS + SEARCH -->
+        <section class="section-padding pt-4 pb-0">
+            <div class="container">
+                <div class="row g-3 align-items-center">
+                    <div class="col-lg-4">
+                        <div class="input-group">
+                            <input
+                                id="catalogSearch"
+                                type="text"
+                                class="form-control"
+                                placeholder="Buscar producto..."
+                            />
+                            <button id="searchBtn" class="btn btn-dark">
+                                Buscar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-outline-secondary btn-sm">
+                                All
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm">
+                                Orgánico
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm">
+                                Suplementos
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm">
+                                Cuidado de la piel
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm">
+                                Higiene
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm">
+                                Promociones
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 text-lg-end">
+                        <select
+                            id="sortSelect"
+                            class="form-select form-select-sm"
+                        >
+                            <option value="default">Ordenar: Mejores</option>
+                            <option value="price-asc">
+                                Precio: menor a mayor
+                            </option>
+                            <option value="price-desc">
+                                Precio: mayor a menor
+                            </option>
+                            <option value="rating">Mejor valoración</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN CONTENT: SIDEBAR + GRID -->
+        <main class="section-padding">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- SIDEBAR FILTERS -->
+                    <aside class="col-lg-3 d-none d-lg-block">
+                        <div class="bg-white rounded-4 shadow-sm p-4">
+                            <h6 class="fw-bold mb-3">Categorías</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <a
+                                        href="#"
+                                        class="text-decoration-none text-dark"
+                                        >Orgánicos
+                                        <span class="text-secondary"
+                                            >(120)</span
+                                        ></a
+                                    >
+                                </li>
+                                <li class="mb-2">
+                                    <a
+                                        href="#"
+                                        class="text-decoration-none text-dark"
+                                        >Suplementos
+                                        <span class="text-secondary"
+                                            >(80)</span
+                                        ></a
+                                    >
+                                </li>
+                                <li class="mb-2">
+                                    <a
+                                        href="#"
+                                        class="text-decoration-none text-dark"
+                                        >Cuidado de la piel
+                                        <span class="text-secondary"
+                                            >(46)</span
+                                        ></a
+                                    >
+                                </li>
+                                <li class="mb-2">
+                                    <a
+                                        href="#"
+                                        class="text-decoration-none text-dark"
+                                        >Niños
+                                        <span class="text-secondary"
+                                            >(20)</span
+                                        ></a
+                                    >
+                                </li>
+                            </ul>
+
+                            <hr />
+
+                            <h6 class="fw-bold mb-3">Precio</h6>
+                            <div class="d-flex gap-2 mb-3">
+                                <input
+                                    type="number"
+                                    class="form-control form-control-sm"
+                                    placeholder="Min"
+                                />
+                                <input
+                                    type="number"
+                                    class="form-control form-control-sm"
+                                    placeholder="Max"
+                                />
+                            </div>
+                            <button class="btn btn-dark btn-sm w-100">
+                                Aplicar
+                            </button>
+
+                            <hr />
+
+                            <h6 class="fw-bold mb-3">Etiquetas</h6>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge bg-light text-dark"
+                                    >Nuevo</span
+                                >
+                                <span class="badge bg-light text-dark"
+                                    >Más vendido</span
+                                >
+                                <span class="badge bg-light text-dark"
+                                    >Descuento</span
+                                >
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- PRODUCT GRID -->
+                    <section class="col-lg-9">
+                        <div class="row g-3" id="productGrid">
+                            <!-- Product cards: replicate and expand -->
+                            <div class="col-6 col-md-4 col-xl-3">
+                                <div
+                                    class="product-card bg-white rounded-4 shadow-sm p-3 h-100"
+                                >
+                                    <div class="badge-organic">Orgánico</div>
+                                    <div class="product-img text-center my-3">
+                                        <img
+                                            src="img/medicaments/frasco.png"
+                                            alt="Aceite de Menta"
+                                            class="img-fluid"
+                                            style="
+                                                max-height: 120px;
+                                                object-fit: contain;
+                                            "
+                                        />
+                                    </div>
+                                    <div class="product-info">
+                                        <h6 class="fw-bold">
+                                            Aceite de Menta Puro
+                                        </h6>
+                                        <p class="small text-secondary mb-2">
+                                            30ml - Frasco
+                                        </p>
+                                        <div
+                                            class="d-flex justify-content-between align-items-center"
+                                        >
+                                            <span class="price fw-bold"
+                                                >$12.50</span
+                                            >
+                                            <button class="add-cart">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-xl-3">
+                                <div
+                                    class="product-card bg-white rounded-4 shadow-sm p-3 h-100"
+                                >
+                                    <div class="product-img text-center my-3">
+                                        <img
+                                            src="img/medicaments/frasco.png"
+                                            alt="Vitaminas"
+                                            class="img-fluid"
+                                            style="
+                                                max-height: 120px;
+                                                object-fit: contain;
+                                            "
+                                        />
+                                    </div>
+                                    <div class="product-info">
+                                        <h6 class="fw-bold">
+                                            Vitaminas Complejo B
+                                        </h6>
+                                        <p class="small text-secondary mb-2">
+                                            60 cápsulas
+                                        </p>
+                                        <div
+                                            class="d-flex justify-content-between align-items-center"
+                                        >
+                                            <span class="price fw-bold"
+                                                >$18.00</span
+                                            >
+                                            <button class="add-cart">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-xl-3">
+                                <div
+                                    class="product-card bg-white rounded-4 shadow-sm p-3 h-100"
+                                >
+                                    <div class="product-img text-center my-3">
+                                        <img
+                                            src="img/medicaments/frasco.png"
+                                            alt="Protector"
+                                            class="img-fluid"
+                                            style="
+                                                max-height: 120px;
+                                                object-fit: contain;
+                                            "
+                                        />
+                                    </div>
+                                    <div class="product-info">
+                                        <h6 class="fw-bold">
+                                            Protector Solar Bio
+                                        </h6>
+                                        <p class="small text-secondary mb-2">
+                                            100ml
+                                        </p>
+                                        <div
+                                            class="d-flex justify-content-between align-items-center"
+                                        >
+                                            <span class="price fw-bold"
+                                                >$25.00</span
+                                            >
+                                            <button class="add-cart">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-xl-3">
+                                <div
+                                    class="product-card bg-white rounded-4 shadow-sm p-3 h-100"
+                                >
+                                    <div class="product-img text-center my-3">
+                                        <img
+                                            src="img/medicaments/frasco.png"
+                                            alt="Aloe"
+                                            class="img-fluid"
+                                            style="
+                                                max-height: 120px;
+                                                object-fit: contain;
+                                            "
+                                        />
+                                    </div>
+                                    <div class="product-info">
+                                        <h6 class="fw-bold">
+                                            Crema de Aloe Vera
+                                        </h6>
+                                        <p class="small text-secondary mb-2">
+                                            50ml
+                                        </p>
+                                        <div
+                                            class="d-flex justify-content-between align-items-center"
+                                        >
+                                            <span class="price fw-bold"
+                                                >$15.00</span
+                                            >
+                                            <button class="add-cart">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- More sample products to fill the catalog -->
+                            <div class="col-6 col-md-4 col-xl-3">
+                                <div
+                                    class="product-card bg-white rounded-4 shadow-sm p-3 h-100"
+                                >
+                                    <div class="product-img text-center my-3">
+                                        <img
+                                            src="img/medicaments/frasco.png"
+                                            alt="Jarabe"
+                                            class="img-fluid"
+                                            style="
+                                                max-height: 120px;
+                                                object-fit: contain;
+                                            "
+                                        />
+                                    </div>
+                                    <div class="product-info">
+                                        <h6 class="fw-bold">Jarabe Natural</h6>
+                                        <p class="small text-secondary mb-2">
+                                            250ml
+                                        </p>
+                                        <div
+                                            class="d-flex justify-content-between align-items-center"
+                                        >
+                                            <span class="price fw-bold"
+                                                >$9.50</span
+                                            >
+                                            <button class="add-cart">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-xl-3">
+                                <div
+                                    class="product-card bg-white rounded-4 shadow-sm p-3 h-100"
+                                >
+                                    <div class="product-img text-center my-3">
+                                        <img
+                                            src="img/medicaments/frasco.png"
+                                            alt="Capsulas"
+                                            class="img-fluid"
+                                            style="
+                                                max-height: 120px;
+                                                object-fit: contain;
+                                            "
+                                        />
+                                    </div>
+                                    <div class="product-info">
+                                        <h6 class="fw-bold">Omega 3</h6>
+                                        <p class="small text-secondary mb-2">
+                                            30 cápsulas
+                                        </p>
+                                        <div
+                                            class="d-flex justify-content-between align-items-center"
+                                        >
+                                            <span class="price fw-bold"
+                                                >$22.00</span
+                                            >
+                                            <button class="add-cart">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-xl-3">
+                                <div
+                                    class="product-card bg-white rounded-4 shadow-sm p-3 h-100"
+                                >
+                                    <div class="product-img text-center my-3">
+                                        <img
+                                            src="img/medicaments/frasco.png"
+                                            alt="Spray"
+                                            class="img-fluid"
+                                            style="
+                                                max-height: 120px;
+                                                object-fit: contain;
+                                            "
+                                        />
+                                    </div>
+                                    <div class="product-info">
+                                        <h6 class="fw-bold">
+                                            Spray Desinfectante
+                                        </h6>
+                                        <p class="small text-secondary mb-2">
+                                            150ml
+                                        </p>
+                                        <div
+                                            class="d-flex justify-content-between align-items-center"
+                                        >
+                                            <span class="price fw-bold"
+                                                >$6.00</span
+                                            >
+                                            <button class="add-cart">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-xl-3">
+                                <div
+                                    class="product-card bg-white rounded-4 shadow-sm p-3 h-100"
+                                >
+                                    <div class="product-img text-center my-3">
+                                        <img
+                                            src="img/medicaments/frasco.png"
+                                            alt="Tisana"
+                                            class="img-fluid"
+                                            style="
+                                                max-height: 120px;
+                                                object-fit: contain;
+                                            "
+                                        />
+                                    </div>
+                                    <div class="product-info">
+                                        <h6 class="fw-bold">
+                                            Tisana Relajante
+                                        </h6>
+                                        <p class="small text-secondary mb-2">
+                                            20 bolsitas
+                                        </p>
+                                        <div
+                                            class="d-flex justify-content-between align-items-center"
+                                        >
+                                            <span class="price fw-bold"
+                                                >$4.50</span
+                                            >
+                                            <button class="add-cart">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="d-flex justify-content-center mt-4">
+                            <nav>
+                                <ul class="pagination pagination-sm">
+                                    <li class="page-item disabled">
+                                        <a class="page-link">«</a>
+                                    </li>
+                                    <li class="page-item active">
+                                        <a class="page-link">1</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link">2</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link">3</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link">»</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+
+                        <!-- FEATURED PRODUCTS CAROUSEL (copied from index) -->
+                        <div class="mt-5">
+                            <div
+                                class="d-flex justify-content-between align-items-end mb-4"
+                            >
+                                <div>
+                                    <h6
+                                        class="text-uppercase fw-bold text-primary-dark mb-2"
+                                        style="letter-spacing: 2px"
+                                    >
+                                        Destacados
+                                    </h6>
+                                    <h3 class="fw-bold">
+                                        Productos Destacados
+                                    </h3>
+                                </div>
+                                <div class="custom-navs d-none d-md-block">
+                                    <button
+                                        class="btn-carousel-prev me-2"
+                                        type="button"
+                                        id="btnPrev"
+                                    >
+                                        <svg
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        >
+                                            <path d="M15 18l-6-6 6-6" />
+                                        </svg>
+                                    </button>
+                                    <button
+                                        class="btn-carousel-next"
+                                        type="button"
+                                        id="btnNext"
+                                    >
+                                        <svg
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        >
+                                            <path d="M9 18l6-6-6-6" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div
+                                class="carousel-wrapper"
+                                style="overflow: hidden; width: 100%"
+                            >
+                                <div
+                                    class="carousel-track d-flex"
+                                    id="productTrack"
+                                >
+                                    <!-- Item A -->
+                                    <div class="carousel-slide px-2">
+                                        <div class="product-card">
+                                            <div class="badge-organic">
+                                                Orgánico
+                                            </div>
+                                            <div class="product-img">
+                                                <img
+                                                    src="img/medicaments/frasco.png"
+                                                    alt="Producto A"
+                                                />
+                                            </div>
+                                            <div class="product-info p-3">
+                                                <h6 class="mb-1">
+                                                    Aceite de Menta Puro
+                                                </h6>
+                                                <p
+                                                    class="small text-secondary mb-2"
+                                                >
+                                                    30ml
+                                                </p>
+                                                <div
+                                                    class="d-flex justify-content-between align-items-center"
+                                                >
+                                                    <span class="price small"
+                                                        >$12.50</span
+                                                    >
+                                                    <button
+                                                        class="add-cart small"
+                                                    >
+                                                        +
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Item B -->
+                                    <div class="carousel-slide px-2">
+                                        <div class="product-card">
+                                            <div class="product-img">
+                                                <img
+                                                    src="img/medicaments/frasco.png"
+                                                    alt="Producto B"
+                                                />
+                                            </div>
+                                            <div class="product-info p-3">
+                                                <h6 class="mb-1">
+                                                    Vitaminas Complejo B
+                                                </h6>
+                                                <p
+                                                    class="small text-secondary mb-2"
+                                                >
+                                                    60 cápsulas
+                                                </p>
+                                                <div
+                                                    class="d-flex justify-content-between align-items-center"
+                                                >
+                                                    <span class="price small"
+                                                        >$18.00</span
+                                                    >
+                                                    <button
+                                                        class="add-cart small"
+                                                    >
+                                                        +
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Item C -->
+                                    <div class="carousel-slide px-2">
+                                        <div class="product-card">
+                                            <div class="product-img">
+                                                <img
+                                                    src="img/medicaments/frasco.png"
+                                                    alt="Producto C"
+                                                />
+                                            </div>
+                                            <div class="product-info p-3">
+                                                <h6 class="mb-1">
+                                                    Protector Solar Bio
+                                                </h6>
+                                                <p
+                                                    class="small text-secondary mb-2"
+                                                >
+                                                    100ml
+                                                </p>
+                                                <div
+                                                    class="d-flex justify-content-between align-items-center"
+                                                >
+                                                    <span class="price small"
+                                                        >$25.00</span
+                                                    >
+                                                    <button
+                                                        class="add-cart small"
+                                                    >
+                                                        +
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Item D -->
+                                    <div class="carousel-slide px-2">
+                                        <div class="product-card">
+                                            <div class="product-img">
+                                                <img
+                                                    src="img/medicaments/frasco.png"
+                                                    alt="Producto D"
+                                                />
+                                            </div>
+                                            <div class="product-info p-3">
+                                                <h6 class="mb-1">
+                                                    Crema de Aloe Vera
+                                                </h6>
+                                                <p
+                                                    class="small text-secondary mb-2"
+                                                >
+                                                    50ml
+                                                </p>
+                                                <div
+                                                    class="d-flex justify-content-between align-items-center"
+                                                >
+                                                    <span class="price small"
+                                                        >$15.00</span
+                                                    >
+                                                    <button
+                                                        class="add-cart small"
+                                                    >
+                                                        +
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Repeat a few more for effect -->
+                                    <div class="carousel-slide px-2">
+                                        <div class="product-card">
+                                            <div class="product-img">
+                                                <img
+                                                    src="img/medicaments/frasco.png"
+                                                    alt="Producto E"
+                                                />
+                                            </div>
+                                            <div class="product-info p-3">
+                                                <h6 class="mb-1">Omega 3</h6>
+                                                <p
+                                                    class="small text-secondary mb-2"
+                                                >
+                                                    30 cápsulas
+                                                </p>
+                                                <div
+                                                    class="d-flex justify-content-between align-items-center"
+                                                >
+                                                    <span class="price small"
+                                                        >$22.00</span
+                                                    >
+                                                    <button
+                                                        class="add-cart small"
+                                                    >
+                                                        +
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="carousel-slide px-2">
+                                        <div class="product-card">
+                                            <div class="product-img">
+                                                <img
+                                                    src="img/medicaments/frasco.png"
+                                                    alt="Producto F"
+                                                />
+                                            </div>
+                                            <div class="product-info p-3">
+                                                <h6 class="mb-1">
+                                                    Tisana Relajante
+                                                </h6>
+                                                <p
+                                                    class="small text-secondary mb-2"
+                                                >
+                                                    20 bolsitas
+                                                </p>
+                                                <div
+                                                    class="d-flex justify-content-between align-items-center"
+                                                >
+                                                    <span class="price small"
+                                                        >$4.50</span
+                                                    >
+                                                    <button
+                                                        class="add-cart small"
+                                                    >
+                                                        +
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER (reused) -->
+        <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <h3 class="fw-bold mb-4">MEDIX</h3>
+                        <p class="text-secondary small">
+                            Cuidamos de ti con productos de alta calidad y
+                            asesoría farmacéutica profesional. Tu salud, en las
+                            mejores manos.
+                        </p>
+                        <div class="d-flex mt-4">
+                            <a
+                                href="#"
+                                class="btn btn-outline-light btn-sm rounded-circle me-2"
+                                ><i class="bx bxl-facebook"></i
+                            ></a>
+                            <a
+                                href="#"
+                                class="btn btn-outline-light btn-sm rounded-circle me-2"
+                                ><i class="bx bxl-instagram"></i
+                            ></a>
+                            <a
+                                href="#"
+                                class="btn btn-outline-light btn-sm rounded-circle"
+                                ><i class="bx bxl-whatsapp"></i
+                            ></a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <h6 class="text-uppercase fw-bold mb-4">Navegación</h6>
+                        <ul class="list-unstyled footer-links">
+                            <li class="mb-2">
+                                <a
+                                    href="#"
+                                    class="text-secondary text-decoration-none small"
+                                    >Productos</a
+                                >
+                            </li>
+                            <li class="mb-2">
+                                <a
+                                    href="#"
+                                    class="text-secondary text-decoration-none small"
+                                    >Servicios</a
+                                >
+                            </li>
+                            <li class="mb-2">
+                                <a
+                                    href="#"
+                                    class="text-secondary text-decoration-none small"
+                                    >Sobre Nosotros</a
+                                >
+                            </li>
+                            <li class="mb-2">
+                                <a
+                                    href="#"
+                                    class="text-secondary text-decoration-none small"
+                                    >Contacto</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <h6 class="text-uppercase fw-bold mb-4">Contacto</h6>
+                        <ul class="list-unstyled text-secondary small">
+                            <li class="mb-3 d-flex align-items-start">
+                                <i class="bx bx-map me-2 mt-1 fs-5"></i
+                                ><span
+                                    >Av. Las Delicias, Maracay, Aragua,
+                                    Venezuela.</span
+                                >
+                            </li>
+                            <li class="mb-3 d-flex align-items-center">
+                                <i class="bx bx-phone me-2 fs-5"></i
+                                ><span>+58 (243) 123-4567</span>
+                            </li>
+                            <li class="mb-3 d-flex align-items-center">
+                                <i class="bx bx-envelope me-2 fs-5"></i
+                                ><span>soporte@medix.com</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            Pagos Seguros
+                        </h6>
+                        <div class="d-flex gap-2 opacity-50">
+                            <img
+                                src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"
+                                alt="Mastercard"
+                                width="40"
+                                height="40"
+                            />
+                            <img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Zelle_logo.svg/330px-Zelle_logo.svg.png"
+                                alt="Zelle"
+                                width="50"
+                                height="30"
+                            />
+                            <img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/USDT_Logo.png/250px-USDT_Logo.png"
+                                alt="USDT"
+                                width="30"
+                                height="30"
+                            />
+                            <img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Binance_Logo.svg/250px-Binance_Logo.svg.png"
+                                alt="Binance"
+                                width="30"
+                                height="30"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4 border-secondary opacity-25" />
+
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="small text-secondary mb-0">
+                            &copy; 2026 Organic Mint Medical. Todos los derechos
+                            reservados.
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <a
+                            href="#"
+                            class="text-secondary text-decoration-none small me-3"
+                            >Términos y Condiciones</a
+                        >
+                        <a
+                            href="#"
+                            class="text-secondary text-decoration-none small"
+                            >Privacidad</a
+                        >
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- CART MODAL -->
+        <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-md">
+                <div
+                    class="modal-content border-0 rounded-5 shadow-lg overflow-hidden"
+                >
+                    <div class="modal-header border-0 p-4 pb-0">
+                        <h5 class="fw-bold mb-0">
+                            Tu Carrito
+                            <span class="text-secondary fw-normal"
+                                >(0 ítems)</span
+                            >
+                        </h5>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        ></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <p class="text-secondary small">
+                            Tu carrito está vacío.
+                        </p>
+                    </div>
+                    <div class="modal-footer border-0 p-4 pt-0">
+                        <a
+                            href="index.html"
+                            class="btn btn-dark w-100 rounded-pill py-3 fw-bold"
+                            >Volver al Catálogo</a
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>

@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <!--META-->
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!--/META-->
+
+        <!--TITLE-->
+        <title>Medix | Tu Farmacia</title>
+        <!--/TITLE-->
+
+        <!--BOOTSTRAP-->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <!--/BOOTSTRAP-->
+
+        <!--FONT-->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <!--/FONT-->
+
+        <!--ICONS-->
+        <link
+            href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+            rel="stylesheet"
+        />
+        <!--/ICONS-->
+
+        <!--STYLESHEET-->
+        <link href="css/style.css" rel="stylesheet" />
+        <!--/STYLESHEET-->
+    </head>
+    <body>
+        <!--NAVBAR-->
+        <nav class="navbar navbar-expand-lg" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand" href="#">MEDIX</a>
+
+                <div class="d-flex align-items-center order-lg-last ms-2">
+                    <button
+                        class="btn btn-icon position-relative me-2"
+                        data-bs-toggle="modal"
+                        data-bs-target="#cartModal"
+                    >
+                        <svg
+                            width="22"
+                            height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path
+                                d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"
+                            ></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning"
+                            style="font-size: 0.6rem"
+                            >2</span
+                        >
+                    </button>
+                    <a
+                        href="login.html"
+                        class="btn btn-dark rounded-pill px-4 d-none d-md-block ms-2 btn-login"
+                    >
+                        Ingresar
+                    </a>
+                    <button
+                        class="navbar-toggler border-0 ms-2"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav"
+                    >
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto text-center">
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#">Productos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#">Servicios</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#">Sobre Nosotros</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#">Contactos</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!--NAVBAR-->
+
+        <!--HERO-->
+        <header class="hero">
+            <svg
+                class="s-curve-bg"
+                viewBox="0 0 800 1000"
+                preserveAspectRatio="none"
+            >
+                <path
+                    d="M300,0 C150,200 500,700 0,1000 L800,1000 L800,0 Z"
+                    fill="#5AE39D"
+                />
+            </svg>
+
+            <div class="layer-floating" id="whiteIconsContainer"></div>
+            <div class="layer-floating" id="greenParticlesContainer"></div>
+
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 hero-content">
+                        <h1><span>Pharmacy</span> landing</h1>
+                        <p class="lead mt-3 text-secondary">
+                            Tu salud es nuestra prioridad. Encuentra los mejores
+                            productos farmacéuticos y orgánicos con entrega
+                            inmediata.
+                        </p>
+
+                        <div class="search-hero">
+                            <input
+                                type="text"
+                                placeholder="¿Qué medicamento buscas hoy?"
+                            />
+                            <button class="search-btn">
+                                <svg
+                                    width="20"
+                                    height="20"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line
+                                        x1="21"
+                                        y1="21"
+                                        x2="16.65"
+                                        y2="16.65"
+                                    ></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="hero-visual">
+                            <div class="illustration-container">
+                                <img
+                                    src="img/complements/woman.png"
+                                    alt="Farmacia"
+                                    class="img-fluid"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!--HERO-->
+
+        <!--STATS-->
+        <div class="container">
+            <div class="stats-bar">
+                <div class="row text-center">
+                    <div class="col-md-4 stat-item">
+                        <h2>24/7</h2>
+                        <p class="m-0 text-muted">Soporte Médico</p>
+                    </div>
+                    <div class="col-md-4 stat-item border-start border-end">
+                        <h2>15k+</h2>
+                        <p class="m-0 text-muted">Productos Orgánicos</p>
+                    </div>
+                    <div class="col-md-4 stat-item">
+                        <h2>10min</h2>
+                        <p class="m-0 text-muted">Entrega Promedio</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--/STATS-->
+
+        <!--CARRUSEL-->
+        <section class="section-padding overflow-hidden">
+            <div class="container">
+                <div
+                    class="d-flex justify-content-between align-items-end mb-5"
+                >
+                    <div>
+                        <h6
+                            class="text-uppercase fw-bold text-primary-dark mb-2"
+                            style="letter-spacing: 2px"
+                        >
+                            Catálogo
+                        </h6>
+                        <h2 class="display-5 fw-bold text-dark">
+                            Productos Destacados
+                        </h2>
+                    </div>
+                    <div class="custom-navs d-none d-md-block">
+                        <button
+                            class="btn-carousel-prev me-2"
+                            type="button"
+                            id="btnPrev"
+                        >
+                            <svg
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <button
+                            class="btn-carousel-next"
+                            type="button"
+                            id="btnNext"
+                        >
+                            <svg
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="carousel-wrapper"
+                    style="overflow: hidden; width: 100%"
+                >
+                    <div class="carousel-track d-flex" id="productTrack">
+                        <!-- Item 1 -->
+                        <div class="carousel-slide px-2">
+                            <div class="product-card">
+                                <div class="badge-organic">Orgánico</div>
+                                <div class="product-img">
+                                    <img
+                                        src="img/medicaments/frasco.png"
+                                        alt="Producto 1"
+                                    />
+                                </div>
+                                <div class="product-info">
+                                    <h3>Aceite de Menta Puro</h3>
+                                    <p>Relajante natural y digestivo.</p>
+                                    <div
+                                        class="d-flex justify-content-between align-items-center mt-3"
+                                    >
+                                        <span class="price">$12.50</span>
+                                        <button class="add-cart">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="carousel-slide px-2">
+                            <div class="product-card">
+                                <div class="product-img">
+                                    <img
+                                        src="img/medicaments/frasco.png"
+                                        alt="Producto 2"
+                                    />
+                                </div>
+                                <div class="product-info">
+                                    <h3>Vitaminas Complejo B</h3>
+                                    <p>Energía diaria para tu cuerpo.</p>
+                                    <div
+                                        class="d-flex justify-content-between align-items-center mt-3"
+                                    >
+                                        <span class="price">$18.00</span>
+                                        <button class="add-cart">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="carousel-slide px-2">
+                            <div class="product-card">
+                                <div class="product-img">
+                                    <img
+                                        src="img/medicaments/frasco.png"
+                                        alt="Producto 3"
+                                    />
+                                </div>
+                                <div class="product-info">
+                                    <h3>Protector Solar Bio</h3>
+                                    <p>Protección total sin químicos.</p>
+                                    <div
+                                        class="d-flex justify-content-between align-items-center mt-3"
+                                    >
+                                        <span class="price">$25.00</span>
+                                        <button class="add-cart">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="carousel-slide px-2">
+                            <div class="product-card">
+                                <div class="product-img">
+                                    <img
+                                        src="img/medicaments/frasco.png"
+                                        alt="Producto 4"
+                                    />
+                                </div>
+                                <div class="product-info">
+                                    <h3>Crema de Aloe Vera</h3>
+                                    <p>Hidratación profunda 24h.</p>
+                                    <div
+                                        class="d-flex justify-content-between align-items-center mt-3"
+                                    >
+                                        <span class="price">$15.00</span>
+                                        <button class="add-cart">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 5 -->
+                        <div class="carousel-slide px-2">
+                            <div class="product-card">
+                                <div class="product-img">
+                                    <img
+                                        src="img/medicaments/frasco.png"
+                                        alt="Producto 4"
+                                    />
+                                </div>
+                                <div class="product-info">
+                                    <h3>Crema de Aloe Vera</h3>
+                                    <p>Hidratación profunda 24h.</p>
+                                    <div
+                                        class="d-flex justify-content-between align-items-center mt-3"
+                                    >
+                                        <span class="price">$15.00</span>
+                                        <button class="add-cart">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 6 -->
+                        <div class="carousel-slide px-2">
+                            <div class="product-card">
+                                <div class="product-img">
+                                    <img
+                                        src="img/medicaments/frasco.png"
+                                        alt="Producto 4"
+                                    />
+                                </div>
+                                <div class="product-info">
+                                    <h3>Crema de Aloe Vera</h3>
+                                    <p>Hidratación profunda 24h.</p>
+                                    <div
+                                        class="d-flex justify-content-between align-items-center mt-3"
+                                    >
+                                        <span class="price">$15.00</span>
+                                        <button class="add-cart">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--/CARRUSEL-->
+
+        <!--SERVICES-->
+        <section
+            class="section-padding bg-white position-relative overflow-hidden"
+            id="servicios"
+        >
+            <div class="services-background-decor">
+                <div class="bg-shape shape-1"></div>
+                <div class="bg-shape shape-2"></div>
+                <div class="bg-shape shape-3"></div>
+                <div class="bg-shape dots-pattern-1"></div>
+                <div class="bg-shape dots-pattern-2"></div>
+            </div>
+
+            <div class="container position-relative" style="z-index: 2">
+                <div class="text-center mb-5">
+                    <h6
+                        class="text-uppercase fw-bold text-primary-dark mb-2"
+                        style="letter-spacing: 2px"
+                    >
+                        Valor Añadido
+                    </h6>
+                    <h2 class="display-5 fw-bold text-dark">
+                        Nuestros Servicios Profesionales
+                    </h2>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Service 1 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="service-card h-100">
+                            <div class="service-icon-box mb-4">
+                                <svg
+                                    width="28"
+                                    height="28"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                >
+                                    <path
+                                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-10.4 8.38 8.38 0 0 1 3.8.9"
+                                    ></path>
+                                    <polyline
+                                        points="16 5 22 11 16 17"
+                                    ></polyline>
+                                </svg>
+                            </div>
+                            <h5 class="fw-bold">Gestión de Recetas</h5>
+                            <p class="text-secondary small">
+                                Sube tu récipe vía web o WhatsApp. Validamos y
+                                preparamos tu pedido para retiro express.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="service-card h-100">
+                            <div class="service-icon-box mb-4">
+                                <svg
+                                    width="28"
+                                    height="28"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                >
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                                </svg>
+                            </div>
+                            <h5 class="fw-bold">Control Vital</h5>
+                            <p class="text-secondary small">
+                                Toma de tensión, oximetría y control de glucosa
+                                gratuito en cualquiera de nuestras sedes.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!--Service 3-->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="service-card h-100">
+                            <div class="service-icon-box mb-4">
+                                <svg
+                                    width="28"
+                                    height="28"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                >
+                                    <path
+                                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-10.4 8.38 8.38 0 0 1 3.8.9"
+                                    ></path>
+                                    <polyline
+                                        points="16 5 22 11 16 17"
+                                    ></polyline>
+                                </svg>
+                            </div>
+                            <h5 class="fw-bold">Gestión de Recetas</h5>
+                            <p class="text-secondary small">
+                                Sube tu récipe vía web o WhatsApp. Validamos y
+                                preparamos tu pedido para retiro express.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="service-card h-100">
+                            <div class="service-icon-box mb-4">
+                                <svg
+                                    width="28"
+                                    height="28"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                >
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                                </svg>
+                            </div>
+                            <h5 class="fw-bold">Control Vital</h5>
+                            <p class="text-secondary small">
+                                Toma de tensión, oximetría y control de glucosa
+                                gratuito en cualquiera de nuestras sedes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--TRUST BAR-->
+        <section class="trust-bar py-4 bg-white border-bottom">
+            <div class="container">
+                <div class="row g-4 align-items-center justify-content-center">
+                    <!--Item 1-->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div
+                            class="d-flex align-items-center justify-content-center justify-content-lg-start"
+                        >
+                            <div class="trust-icon me-3">
+                                <svg
+                                    width="32"
+                                    height="32"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#5AE39D"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <rect
+                                        x="1"
+                                        y="3"
+                                        width="15"
+                                        height="13"
+                                    ></rect>
+                                    <polygon
+                                        points="16 8 20 8 23 11 23 16 16 16 16 8"
+                                    ></polygon>
+                                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                    <circle
+                                        cx="18.5"
+                                        cy="18.5"
+                                        r="2.5"
+                                    ></circle>
+                                </svg>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold small">
+                                    Entrega en 30 min
+                                </h6>
+                                <p
+                                    class="mb-0 text-secondary"
+                                    style="font-size: 0.75rem"
+                                >
+                                    Delivery express gratuito
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Item 2-->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div
+                            class="d-flex align-items-center justify-content-center justify-content-lg-start"
+                        >
+                            <div class="trust-icon me-3">
+                                <svg
+                                    width="32"
+                                    height="32"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#5AE39D"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <path
+                                        d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+                                    ></path>
+                                    <path d="M9 12l2 2 4-4"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold small">
+                                    Especialistas
+                                </h6>
+                                <p
+                                    class="mb-0 text-secondary"
+                                    style="font-size: 0.75rem"
+                                >
+                                    Farmacéuticos Colegiados
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Item 3-->
+                    <div class="col-12 col-md-4 col-lg-3">
+                        <div
+                            class="d-flex align-items-center justify-content-center justify-content-lg-start mt-3 mt-md-0"
+                        >
+                            <div class="trust-icon me-3">
+                                <svg
+                                    width="32"
+                                    height="32"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="#5AE39D"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <rect
+                                        x="2"
+                                        y="5"
+                                        width="20"
+                                        height="14"
+                                        rx="2"
+                                    ></rect>
+                                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold small">Pago Seguro</h6>
+                                <p
+                                    class="mb-0 text-secondary"
+                                    style="font-size: 0.75rem"
+                                >
+                                    Zelle, Binance & USDT
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--LOCATION-->
+        <section class="section-padding bg-white">
+            <div class="container">
+                <div class="row align-items-center mb-5">
+                    <div class="col-lg-6">
+                        <h6
+                            class="text-uppercase fw-bold text-primary-dark mb-2"
+                            style="letter-spacing: 2px"
+                        >
+                            Presencia Física
+                        </h6>
+                        <h2 class="display-5 fw-bold text-dark">
+                            Nuestras Sedes
+                        </h2>
+                    </div>
+                    <div class="col-lg-6 mt-3 mt-lg-0">
+                        <ul
+                            class="nav nav-pills justify-content-lg-end"
+                            id="sedeTabs"
+                            role="tablist"
+                        >
+                            <li class="nav-item" role="presentation">
+                                <button
+                                    class="nav-link active rounded-pill px-4 me-2"
+                                    id="maracay-tab"
+                                    data-bs-toggle="pill"
+                                    data-bs-target="#sede-maracay"
+                                    type="button"
+                                    role="tab"
+                                >
+                                    Maracay Centro
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button
+                                    class="nav-link rounded-pill px-4"
+                                    id="victoria-tab"
+                                    data-bs-toggle="pill"
+                                    data-bs-target="#sede-victoria"
+                                    type="button"
+                                    role="tab"
+                                >
+                                    La Victoria
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="sedeTabsContent">
+                    <div
+                        class="tab-pane fade show active"
+                        id="sede-maracay"
+                        role="tabpanel"
+                    >
+                        <div
+                            class="row g-0 shadow-sm rounded-5 overflow-hidden border"
+                        >
+                            <div
+                                class="col-lg-5 p-5 bg-white d-flex flex-column justify-content-center"
+                            >
+                                <div class="d-flex align-items-center mb-3">
+                                    <span class="badge-status open me-2"
+                                        >Abierto ahora</span
+                                    >
+                                    <small class="text-muted"
+                                        >Cierra a las 8:00 PM</small
+                                    >
+                                </div>
+                                <h3 class="fw-bold mb-3">
+                                    Sede Maracay Centro
+                                </h3>
+                                <p class="text-secondary mb-4">
+                                    Ubicada en el corazón de la ciudad, nuestra
+                                    sede principal cuenta con atención
+                                    farmacéutica especializada y laboratorio.
+                                </p>
+                                <ul class="list-unstyled mb-4">
+                                    <li class="mb-2">
+                                        <small class="fw-bold text-dark"
+                                            >Dirección:</small
+                                        ><br /><span class="text-secondary"
+                                            >Av. Las Delicias, C.C. Las
+                                            Américas, PB.</span
+                                        >
+                                    </li>
+                                    <li class="mb-2">
+                                        <small class="fw-bold text-dark"
+                                            >Horario:</small
+                                        ><br /><span class="text-secondary"
+                                            >Lun - Sáb: 8:00 AM - 8:00 PM</span
+                                        >
+                                    </li>
+                                </ul>
+                                <a
+                                    href="https://maps.google.com"
+                                    target="_blank"
+                                    class="btn btn-dark rounded-pill py-2 w-100"
+                                    >Cómo llegar</a
+                                >
+                            </div>
+                            <div class="col-lg-7">
+                                <div class="map-container">
+                                    <iframe
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15703.111624637953!2d-67.6044!3d10.252!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e803c8000000001%3A0x0!2sMaracay!5e0!3m2!1ses!2sve!4v1714690000000!5m2!1ses!2sve"
+                                        width="100%"
+                                        height="450"
+                                        style="border: 0"
+                                        allowfullscreen=""
+                                        loading="lazy"
+                                    ></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="tab-pane fade"
+                        id="sede-victoria"
+                        role="tabpanel"
+                    >
+                        <div
+                            class="row g-0 shadow-sm rounded-5 overflow-hidden border"
+                        >
+                            <div
+                                class="col-lg-5 p-5 bg-white d-flex flex-column justify-content-center"
+                            >
+                                <div class="d-flex align-items-center mb-3">
+                                    <span class="badge-status closed me-2"
+                                        >Cerrado</span
+                                    >
+                                    <small class="text-muted"
+                                        >Abre mañana 8:00 AM</small
+                                    >
+                                </div>
+                                <h3 class="fw-bold mb-3">Sede La Victoria</h3>
+                                <p class="text-secondary mb-4">
+                                    Servicio rápido y atención cercana en la
+                                    zona industrial, ideal para retiros express
+                                    de pedidos online.
+                                </p>
+                                <ul class="list-unstyled mb-4">
+                                    <li class="mb-2">
+                                        <small class="fw-bold text-dark"
+                                            >Dirección:</small
+                                        ><br /><span class="text-secondary"
+                                            >Calle Rivas Dávila, Sector
+                                            Centro.</span
+                                        >
+                                    </li>
+                                    <li class="mb-2">
+                                        <small class="fw-bold text-dark"
+                                            >Horario:</small
+                                        ><br /><span class="text-secondary"
+                                            >Lun - Vie: 8:00 AM - 5:00 PM</span
+                                        >
+                                    </li>
+                                </ul>
+                                <a
+                                    href="#"
+                                    class="btn btn-dark rounded-pill py-2 w-100"
+                                    >Cómo llegar</a
+                                >
+                            </div>
+                            <div class="col-lg-7">
+                                <div class="map-container">
+                                    <iframe
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15705.45!2d-67.33!3d10.22!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e8023!2sLa%20Victoria!5e0!3m2!1ses!2sve!4v1714690000000!5m2!1ses!2sve"
+                                        width="100%"
+                                        height="450"
+                                        style="border: 0"
+                                        allowfullscreen=""
+                                        loading="lazy"
+                                    ></iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--/LOCATION-->
+
+        <!-- WHATSAPP -->
+        <section class="container mb-4">
+            <div
+                class="p-5 bg-whatsapp text-white rounded-5 d-flex align-items-center justify-content-between flex-wrap shadow-lg"
+            >
+                <div>
+                    <h3 class="fw-bold">¿Tienes una emergencia médica?</h3>
+                    <p class="mb-0 text-white-50">
+                        Pide por WhatsApp y recibe en la puerta de tu casa en
+                        minutos.
+                    </p>
+                </div>
+                <a
+                    href="https://wa.me/tu-numero"
+                    class="btn btn-light btn-lg rounded-pill fw-bold mt-3 mt-md-0"
+                    ><i class="bx bxl-whatsapp me-2"></i> Pedir por WhatsApp</a
+                >
+            </div>
+        </section>
+        <!-- /WHATSAPP -->
+
+        <!--ABOUT-->
+        <section
+            class="section-padding bg-white position-relative"
+            id="nosotros"
+        >
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="about-image-wrapper position-relative">
+                            <div class="about-shape-bg"></div>
+                            <img
+                                src="img/complements/sede.jpg"
+                                alt="Nuestra Sede"
+                                class="img-fluid rounded-5"
+                            />
+                            <div class="experience-badge p-4 shadow-sm">
+                                <h2 class="fw-bold mb-0 text-primary-dark">
+                                    2026
+                                </h2>
+                                <p class="small text-secondary mb-0">
+                                    Tecnología y Salud al servicio de Aragua
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="ps-lg-4">
+                            <h6
+                                class="text-uppercase fw-bold text-primary-dark mb-3"
+                                style="letter-spacing: 2px"
+                            >
+                                Nuestra Historia
+                            </h6>
+                            <h2 class="display-5 fw-bold text-dark mb-4">
+                                Comprometidos con el bienestar de Maracay
+                            </h2>
+
+                            <p class="text-secondary mb-4 leading-relaxed">
+                                En <b>Medix</b>, nacimos con la visión de
+                                modernizar el acceso a la salud. Como
+                                profesionales formados en la era digital,
+                                entendemos que una farmacia no es solo un
+                                mostrador, sino un centro de soluciones
+                                tecnológicas y humanas.
+                            </p>
+
+                            <div class="row g-4 mt-2">
+                                <div class="col-sm-6">
+                                    <div
+                                        class="h-100 border-start border-3 border-primary-light ps-3"
+                                    >
+                                        <h5 class="fw-bold mb-1">Misión</h5>
+                                        <p class="small text-muted mb-0">
+                                            Digitalizar la experiencia
+                                            farmacéutica con entregas rápidas y
+                                            seguras.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div
+                                        class="h-100 border-start border-3 border-dark ps-3"
+                                    >
+                                        <h5 class="fw-bold mb-1">Visión</h5>
+                                        <p class="small text-muted mb-0">
+                                            Ser la red de farmacias líder en
+                                            innovación tecnológica en toda
+                                            Venezuela.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-5">
+                                <a
+                                    href="#contacto"
+                                    class="btn btn-dark rounded-pill px-4 py-2 me-3"
+                                    >Saber más</a
+                                >
+                                <a
+                                    href="#"
+                                    class="text-dark fw-bold text-decoration-none small"
+                                    >Ver certificaciones
+                                    <i class="fas fa-arrow-right ms-1"></i
+                                ></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--ABOUT-->
+
+        <!--TESTIMONIAL-->
+        <section class="section-padding bg-light">
+            <div class="container">
+                <div
+                    class="d-flex justify-content-between align-items-end mb-5"
+                >
+                    <div>
+                        <h6
+                            class="text-uppercase fw-bold text-primary-dark mb-2"
+                            style="letter-spacing: 2px"
+                        >
+                            Opiniones
+                        </h6>
+                        <h2 class="display-5 fw-bold text-dark">
+                            Lo que dicen nuestros clientes
+                        </h2>
+                    </div>
+                    <div class="custom-navs d-none d-md-block">
+                        <button
+                            class="btn-carousel-prev me-2"
+                            type="button"
+                            id="btnPrevT"
+                        >
+                            <svg
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <button
+                            class="btn-carousel-next"
+                            type="button"
+                            id="btnNextT"
+                        >
+                            <svg
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="carousel-wrapper"
+                    style="overflow: hidden; width: 100%"
+                >
+                    <div class="carousel-track d-flex" id="testimonialTrack">
+                        <!--Item 1-->
+                        <div class="testimonial-slide px-2">
+                            <div class="testimonial-card">
+                                <div class="stars mb-2">⭐⭐⭐⭐⭐</div>
+                                <p class="text-muted small">
+                                    "La entrega fue súper rápida, literalmente
+                                    llegó en 15 minutos. El aceite de menta es
+                                    de excelente calidad."
+                                </p>
+                                <div class="d-flex align-items-center mt-3">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&h=150&auto=format&fit=crop"
+                                        alt="Elena Rodríguez"
+                                        class="rounded-circle me-2"
+                                        width="40"
+                                        height="40"
+                                        style="object-fit: cover"
+                                    />
+                                    <div>
+                                        <h6 class="mb-0 fw-bold small">
+                                            Elena Rodríguez
+                                        </h6>
+                                        <small
+                                            class="text-secondary"
+                                            style="font-size: 0.7rem"
+                                            >Cliente Verificada</small
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Item 2-->
+                        <div class="testimonial-slide px-2">
+                            <div class="testimonial-card">
+                                <div class="stars mb-2">⭐⭐⭐⭐⭐</div>
+                                <p class="text-muted small">
+                                    "Me encanta que puedo subir mi receta médica
+                                    por la web. Me ahorran muchísimo tiempo
+                                    todos los meses."
+                                </p>
+                                <div class="d-flex align-items-center mt-3">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&h=150&auto=format&fit=crop"
+                                        alt="Marcos S."
+                                        class="rounded-circle me-2"
+                                        width="40"
+                                        height="40"
+                                        style="object-fit: cover"
+                                    />
+                                    <div>
+                                        <h6 class="mb-0 fw-bold small">
+                                            Marcos S.
+                                        </h6>
+                                        <small
+                                            class="text-secondary"
+                                            style="font-size: 0.7rem"
+                                            >Paciente Frecuente</small
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Item 3-->
+                        <div class="testimonial-slide px-2">
+                            <div class="testimonial-card">
+                                <div class="stars mb-2">⭐⭐⭐⭐⭐</div>
+                                <p class="text-muted small">
+                                    "Excelente atención al cliente por WhatsApp.
+                                    El farmacéutico me asesoró muy
+                                    profesionalmente."
+                                </p>
+                                <div class="d-flex align-items-center mt-3">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=150&h=150&auto=format&fit=crop"
+                                        alt="Lucía Méndez"
+                                        class="rounded-circle me-2"
+                                        width="40"
+                                        height="40"
+                                        style="object-fit: cover"
+                                    />
+                                    <div>
+                                        <h6 class="mb-0 fw-bold small">
+                                            Lucía Méndez
+                                        </h6>
+                                        <small
+                                            class="text-secondary"
+                                            style="font-size: 0.7rem"
+                                            >Cliente Satisfecha</small
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Item 4-->
+                        <div class="testimonial-slide px-2">
+                            <div class="testimonial-card">
+                                <div class="stars mb-2">⭐⭐⭐⭐⭐</div>
+                                <p class="text-muted small">
+                                    "Buscaba productos sin químicos y aquí
+                                    encontré todo. El protector solar bio es
+                                    increíble."
+                                </p>
+                                <div class="d-flex align-items-center mt-3">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150&h=150&auto=format&fit=crop"
+                                        alt="Ricardo Paz"
+                                        class="rounded-circle me-2"
+                                        width="40"
+                                        height="40"
+                                        style="object-fit: cover"
+                                    />
+                                    <div>
+                                        <h6 class="mb-0 fw-bold small">
+                                            Ricardo Paz
+                                        </h6>
+                                        <small
+                                            class="text-secondary"
+                                            style="font-size: 0.7rem"
+                                            >Cliente Orgánico</small
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--/TESTIMONIAL-->
+
+        <!--CONTACT-->
+        <section
+            class="section-padding position-relative overflow-hidden"
+            id="contacto"
+        >
+            <div class="services-background-decor">
+                <div
+                    class="bg-shape shape-1"
+                    style="
+                        top: -10%;
+                        right: -10%;
+                        background: var(--primary-light);
+                    "
+                ></div>
+                <div
+                    class="bg-shape dots-pattern-2"
+                    style="top: 20%; left: 5%"
+                ></div>
+            </div>
+
+            <div class="container position-relative" style="z-index: 2">
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <h6
+                            class="text-uppercase fw-bold text-primary-dark mb-3"
+                            style="letter-spacing: 2px"
+                        >
+                            Conéctanos
+                        </h6>
+                        <h2 class="display-5 fw-bold text-dark mb-4">
+                            ¿Tienes alguna duda médica?
+                        </h2>
+                        <p class="text-secondary mb-5">
+                            Estamos disponibles para asesorarte en tus compras,
+                            validar tus récipes o coordinar entregas especiales
+                            en Maracay y La Victoria.
+                        </p>
+
+                        <div class="contact-info">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="contact-icon-circle me-3">
+                                    <i class="bx bxl-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">
+                                        WhatsApp Directo
+                                    </h6>
+                                    <p class="mb-0 text-secondary small">
+                                        +58 412-1234567
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="contact-icon-circle me-3">
+                                    <i class="bx bx-envelope"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">
+                                        Email de Soporte
+                                    </h6>
+                                    <p class="mb-0 text-secondary small">
+                                        hola@medix.com
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="contact-card p-4 p-md-5">
+                            <form action="#">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label
+                                            class="form-label small fw-bold text-dark"
+                                            >Nombre Completo</label
+                                        >
+                                        <input
+                                            type="text"
+                                            class="form-control custom-input"
+                                            placeholder="Ej. Juan Pérez"
+                                        />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label
+                                            class="form-label small fw-bold text-dark"
+                                            >Correo Electrónico</label
+                                        >
+                                        <input
+                                            type="email"
+                                            class="form-control custom-input"
+                                            placeholder="juan@correo.com"
+                                        />
+                                    </div>
+                                    <div class="col-12">
+                                        <label
+                                            class="form-label small fw-bold text-dark"
+                                            >Asunto</label
+                                        >
+                                        <select
+                                            class="form-select custom-input"
+                                        >
+                                            <option selected>
+                                                Consulta Farmacéutica
+                                            </option>
+                                            <option>
+                                                Validación de Récipe
+                                            </option>
+                                            <option>
+                                                Problemas con mi pedido
+                                            </option>
+                                            <option>Ventas al mayor</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label
+                                            class="form-label small fw-bold text-dark"
+                                            >Mensaje</label
+                                        >
+                                        <textarea
+                                            class="form-control custom-input"
+                                            rows="4"
+                                            placeholder="¿En qué podemos ayudarte?"
+                                        ></textarea>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <button
+                                            type="submit"
+                                            class="btn btn-dark w-100 rounded-pill py-3 fw-bold shadow-sm"
+                                        >
+                                            Enviar Mensaje
+                                            <i
+                                                class="fas fa-paper-plane ms-2"
+                                            ></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--CONTACT-->
+
+        <!-- FOOTER -->
+        <footer class="bg-dark text-white pt-5 pb-3">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <h3 class="fw-bold mb-4">MEDIX</h3>
+                        <p class="text-secondary small">
+                            Cuidamos de ti con productos de alta calidad y
+                            asesoría farmacéutica profesional. Tu salud, en las
+                            mejores manos.
+                        </p>
+                        <div class="d-flex mt-4">
+                            <a
+                                href="#"
+                                class="btn btn-outline-light btn-sm rounded-circle me-2"
+                                ><i class="bx bxl-facebook"></i
+                            ></a>
+                            <a
+                                href="#"
+                                class="btn btn-outline-light btn-sm rounded-circle me-2"
+                                ><i class="bx bxl-instagram"></i
+                            ></a>
+                            <a
+                                href="#"
+                                class="btn btn-outline-light btn-sm rounded-circle"
+                                ><i class="bx bxl-whatsapp"></i
+                            ></a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <h6 class="text-uppercase fw-bold mb-4">Navegación</h6>
+                        <ul class="list-unstyled footer-links">
+                            <li class="mb-2">
+                                <a
+                                    href="#"
+                                    class="text-secondary text-decoration-none small"
+                                    >Productos</a
+                                >
+                            </li>
+                            <li class="mb-2">
+                                <a
+                                    href="#"
+                                    class="text-secondary text-decoration-none small"
+                                    >Servicios</a
+                                >
+                            </li>
+                            <li class="mb-2">
+                                <a
+                                    href="#"
+                                    class="text-secondary text-decoration-none small"
+                                    >Sobre Nosotros</a
+                                >
+                            </li>
+                            <li class="mb-2">
+                                <a
+                                    href="#"
+                                    class="text-secondary text-decoration-none small"
+                                    >Contacto</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <h6 class="text-uppercase fw-bold mb-4">Contacto</h6>
+                        <ul class="list-unstyled text-secondary small">
+                            <li class="mb-3 d-flex align-items-start">
+                                <i class="bx bx-map me-2 mt-1 fs-5"></i>
+                                <span
+                                    >Av. Las Delicias, Maracay, Aragua,
+                                    Venezuela.</span
+                                >
+                            </li>
+                            <li class="mb-3 d-flex align-items-center">
+                                <i class="bx bx-phone me-2 fs-5"></i>
+                                <span>+58 (243) 123-4567</span>
+                            </li>
+                            <li class="mb-3 d-flex align-items-center">
+                                <i class="bx bx-envelope me-2 fs-5"></i>
+                                <span>soporte@medix.com</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <h6 class="text-uppercase fw-bold mb-4">
+                            Pagos Seguros
+                        </h6>
+                        <div class="d-flex gap-2 opacity-50">
+                            <img
+                                src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"
+                                alt="Mastercard"
+                                title="Mastercard"
+                                width="40"
+                                height="40"
+                            />
+
+                            <img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Zelle_logo.svg/330px-Zelle_logo.svg.png"
+                                alt="Zelle"
+                                title="Zelle"
+                                width="50"
+                                height="30"
+                            />
+
+                            <img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/USDT_Logo.png/250px-USDT_Logo.png"
+                                alt="USDT"
+                                title="USDT (Tether)"
+                                width="30"
+                                height="30"
+                            />
+
+                            <img
+                                src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Binance_Logo.svg/250px-Binance_Logo.svg.png"
+                                alt="Binance Pay"
+                                title="Binance Pay"
+                                width="30"
+                                height="30"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4 border-secondary opacity-25" />
+
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="small text-secondary mb-0">
+                            &copy; 2026 Organic Mint Medical. Todos los derechos
+                            reservados.
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <a
+                            href="#"
+                            class="text-secondary text-decoration-none small me-3"
+                            >Términos y Condiciones</a
+                        >
+                        <a
+                            href="#"
+                            class="text-secondary text-decoration-none small"
+                            >Privacidad</a
+                        >
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!--FOOTER-->
+
+        <!--MODAL-->
+        <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-md">
+                <div
+                    class="modal-content border-0 rounded-5 shadow-lg overflow-hidden"
+                >
+                    <div class="modal-header border-0 p-4 pb-0">
+                        <h5 class="fw-bold mb-0">
+                            Tu Carrito
+                            <span class="text-secondary fw-normal"
+                                >(2 ítems)</span
+                            >
+                        </h5>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        ></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <!-- Ítem 1 -->
+                        <div
+                            class="d-flex align-items-center mb-4 pb-3 border-bottom"
+                        >
+                            <div
+                                class="bg-light rounded-3 p-2 me-3"
+                                style="width: 70px; height: 70px"
+                            >
+                                <img
+                                    src="img/medicaments/frasco.png"
+                                    class="img-fluid"
+                                    alt="Producto"
+                                />
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0 fw-bold small">
+                                    Aceite de Menta Orgánico
+                                </h6>
+                                <p class="text-secondary mb-0 small">
+                                    30ml - Frasco
+                                </p>
+                                <div
+                                    class="d-flex justify-content-between align-items-center mt-2"
+                                >
+                                    <span
+                                        class="fw-bold text-primary-dark small"
+                                        >$12.50</span
+                                    >
+                                    <div
+                                        class="input-group input-group-sm w-auto"
+                                    >
+                                        <button
+                                            class="btn btn-outline-secondary border-0 px-2"
+                                        >
+                                            -
+                                        </button>
+                                        <span
+                                            class="px-2 align-self-center small"
+                                            >1</span
+                                        >
+                                        <button
+                                            class="btn btn-outline-secondary border-0 px-2"
+                                        >
+                                            +
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-light rounded-4 p-3 mt-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="small text-secondary"
+                                    >Subtotal</span
+                                >
+                                <span class="small fw-bold">$12.50</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="small text-secondary"
+                                    >Delivery (Maracay)</span
+                                >
+                                <span class="small text-success">Gratis</span>
+                            </div>
+                            <div
+                                class="d-flex justify-content-between border-top pt-2 mt-2"
+                            >
+                                <span class="fw-bold">Total a Pagar</span>
+                                <span class="fw-bold text-dark h5 mb-0"
+                                    >$12.50</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 p-4 pt-0">
+                        <button
+                            type="button"
+                            class="btn btn-dark w-100 rounded-pill py-3 fw-bold"
+                        >
+                            Finalizar Compra
+                        </button>
+                        <p
+                            class="w-100 text-center mt-2 mb-0"
+                            style="font-size: 0.7rem"
+                        >
+                            Aceptamos Zelle, USDT y Pago Móvil
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--/MODAL-->
+
+        <!--JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/main.js"></script>
+        <!--/JS-->
+    </body>
+</html>
