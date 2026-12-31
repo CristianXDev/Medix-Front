@@ -5,6 +5,17 @@ window.addEventListener("scroll", () => {
   if (nav) nav.classList.toggle("scrolled", window.scrollY > 50);
 });
 
+// Keep navbar background painted when mobile menu is expanded at the top
+const navbarCollapse = document.getElementById("navbarNav");
+if (nav && navbarCollapse) {
+  navbarCollapse.addEventListener("show.bs.collapse", () => {
+    nav.classList.add("menu-open");
+  });
+  navbarCollapse.addEventListener("hide.bs.collapse", () => {
+    nav.classList.remove("menu-open");
+  });
+}
+
 // --- White Floating Icons ---
 // Generate floating SVG icons if the container exists
 const whiteContainer = document.getElementById("whiteIconsContainer");
